@@ -1,0 +1,23 @@
+name: YouTubeGlass
+options:
+  bundleIdPrefix: com.example
+targets:
+  YouTubeGlass:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - YouTubeGlass
+    info:
+      path: YouTubeGlass/Info.plist
+      properties:
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.youtubeglass
+        SWIFT_VERSION: 5.0
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
