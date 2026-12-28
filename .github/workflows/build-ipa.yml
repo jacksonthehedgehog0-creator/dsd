@@ -1,0 +1,47 @@
+
+name: Build YouTubeGlass IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: YouTubeGlass
+        run: xcodegen generate
+
+      - name: Build unsigned IPA
+        working-directory: YouTubeGlass
+        run: |
+          xcodebuild \
+            -project YouTubeGlass.xcodeproj \
+            -scheme YouTubeGlass \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package IPA
+        working-directory: YouTubeGlass
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/YouTubeGlass.app build/ipa/Payload/
+          cd build/ipa
+          zip -qry YouTubeGlass-unsigned.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTubeGlass-unsigned-IPA
+          path: YouTubeGlass/build/ipa/YouTubeGlass-unsigned.ipa
