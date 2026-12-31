@@ -7,7 +7,8 @@ on:
     branches:
       - main
     paths:
-      - "IPAHub/**"
+      - "*.swift"
+      - "project.yml"
       - ".github/workflows/build-ipahub-unsigned.yml"
 
 jobs:
@@ -22,12 +23,12 @@ jobs:
         run: brew install xcodegen
 
       - name: Generate Xcode project
-        run: xcodegen generate --spec IPAHub/project.yml --project IPAHub
+        run: xcodegen generate --spec project.yml
 
       - name: Build unsigned app
         run: |
           xcodebuild \
-            -project IPAHub/IPAHub.xcodeproj \
+            -project IPAHub.xcodeproj \
             -scheme IPAHub \
             -sdk iphoneos \
             -configuration Release \
