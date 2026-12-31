@@ -1,18 +1,21 @@
+
 name: IPAHub
+
 options:
   bundleIdPrefix: com.jackson
   deploymentTarget:
     iOS: "15.0"
+
 targets:
   IPAHub:
     type: application
     platform: iOS
-     sources:
-    - IPAHubApp.swift
-    - Models.swift
-    - SideInstallerLink.swift
-    - CatalogViewModel.swift
-    - ContentView.swift
+    sources:
+      - IPAHubApp.swift
+      - Models.swift
+      - SideInstallerLink.swift
+      - CatalogViewModel.swift
+      - ContentView.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.jackson.ipahub
