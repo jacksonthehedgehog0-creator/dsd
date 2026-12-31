@@ -1,23 +1,19 @@
-name: YouTubeGlass
+name: IPAHub
 options:
-  bundleIdPrefix: com.example
+  bundleIdPrefix: com.jackson
+  deploymentTarget:
+    iOS: "15.0"
 targets:
-  YouTubeGlass:
+  IPAHub:
     type: application
     platform: iOS
-    deploymentTarget: "26.0"
     sources:
-      - YouTubeGlass
-    info:
-      path: YouTubeGlass/Info.plist
-      properties:
-        UILaunchScreen: {}
+      - Sources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.youtubeglass
+        PRODUCT_BUNDLE_IDENTIFIER: com.jackson.ipahub
+        PRODUCT_NAME: IPA Hub
         SWIFT_VERSION: 5.0
-        CODE_SIGN_STYLE: Manual
-        CODE_SIGNING_REQUIRED: "NO"
-        CODE_SIGNING_ALLOWED: "NO"
-        CODE_SIGN_IDENTITY: ""
-        DEVELOPMENT_TEAM: ""
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_CFBundleDisplayName: IPA Hub
+        GENERATE_INFOPLIST_FILE: YES
