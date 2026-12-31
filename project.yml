@@ -7,8 +7,12 @@ targets:
   IPAHub:
     type: application
     platform: iOS
-    sources:
-      - Sources
+     sources:
+    - IPAHubApp.swift
+    - Models.swift
+    - SideInstallerLink.swift
+    - CatalogViewModel.swift
+    - ContentView.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.jackson.ipahub
