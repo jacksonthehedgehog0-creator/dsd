@@ -38,7 +38,7 @@ jobs:
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/IPAHub.app Payload/
+          cp -R "build/Build/Products/Release-iphoneos/IPA Hub.app" Payload/
           zip -r IPAHub-unsigned.ipa Payload
 
       - name: Upload IPA artifact
